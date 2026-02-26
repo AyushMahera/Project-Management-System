@@ -9,9 +9,21 @@ const SignUp = () => {
     password: "",
   };
 
+  const validateFields ={
+    userName : {
+      required : true,
+      pattern : /^[A-Za-z][A-Za-z0-9]*$/,
+      message : 'Username must start with a letter and contain only letters and numbers.'
+    },
+    password : {
+      required : true,
+      pattern : /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+      message : "Password must be at least 8 characters long and include uppercase, lowercase, number, and special character."
+    }
+  }
+
   const users = useSelector((state) => state.users.users);
   const dispatch = useDispatch();
-  console.log(users);
 
   useEffect(() => {
     localStorage.setItem("users", JSON.stringify(users));
@@ -24,15 +36,25 @@ const SignUp = () => {
 
   function validate(data) {
     let errors = {};
-    if (users.some((val) => val.userName === data.userName)) {
-      errors.userName = "User already exists";
-    }
-    if (!data.userName.trim()) {
-      errors.userName = "Username is reqired";
-    }
-    if (!data.password.trim()) {
-      errors.password = "Password is reqired";
-    }
+
+    Object.keys(validateFields).forEach(field => {
+      const rules = validateFields[field];
+      const value = data[field];
+      console.log(value);
+      if(rules.required && !value.trim()){
+        errors[field] = "This field is required"
+        return
+      }
+
+      if(rules.pattern && value && !rules.pattern.test(value)){
+        errors[field] = rules.message
+      }
+      
+      if(field === 'userName' && users.some(val => val.userName === value)){
+        errors[field] = "User already exist"
+      }
+      
+    })
 
     return errors;
   }
