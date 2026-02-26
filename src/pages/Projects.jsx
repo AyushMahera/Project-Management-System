@@ -4,17 +4,19 @@ import ProjectList from "../components/ProjectList";
 import { SelectFilteredProject } from "../redux/Selector";
 import { useEffect, useState } from "react";
 import { searchProjectField } from "../redux/features/projectSlice";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 
 const Projects = () => {
   const loggedUser = useSelector((state) => state.users.loggedUser);
   const projects = useSelector(SelectFilteredProject).filter(
     (user) => user.userId === loggedUser,
   );
-  console.log(projects);
+
+  const [searchParam] = useSearchParams();
+  console.log(searchParam.get('status'));
 
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("");
+  const [filter, setFilter] = useState(searchParam.get('status') || "");
   const dispatch = useDispatch();
   const navigate = useNavigate();
 

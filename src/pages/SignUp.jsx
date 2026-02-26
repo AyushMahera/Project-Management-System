@@ -12,7 +12,6 @@ const SignUp = () => {
   const users = useSelector((state) => state.users.users);
   const dispatch = useDispatch();
   console.log(users);
-  
 
   useEffect(() => {
     localStorage.setItem("users", JSON.stringify(users));
@@ -48,15 +47,20 @@ const SignUp = () => {
     dispatch(addUser({ id: Date.now(), ...formData }));
     setFormData(initialState);
     setError(initialState);
-    alert('User registered successfully!');
-    navigate('/login')
+    alert("User registered successfully!");
+    navigate("/login");
   }
 
   function handleForm(e) {
-    setFormData({
+    const data = {
       ...formData,
       [e.target.name]: e.target.value,
-    });
+    };
+
+    setFormData(data);
+
+    const err = validate(data)[e.target.name];
+    setError({...error, [e.target.name] : err,})
   }
 
   return (
@@ -99,7 +103,15 @@ const SignUp = () => {
             Sign Up
           </button>
         </form>
-        <p className="text-center mt-2">Already have an account? <Link to='/login' className="text-blue-500 font-medium hover:text-blue-300 transition-colors duration-200">Login</Link>       </p>
+        <p className="text-center mt-2">
+          Already have an account?{" "}
+          <Link
+            to="/login"
+            className="text-blue-500 font-medium hover:text-blue-300 transition-colors duration-200"
+          >
+            Login
+          </Link>{" "}
+        </p>
       </div>
     </div>
   );

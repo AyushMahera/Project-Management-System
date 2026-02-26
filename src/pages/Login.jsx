@@ -26,9 +26,7 @@ const Login = () => {
   function validate(data) {
     let errors = {};
     
-    if (!users.find((val) => val.userName === data.userName && val.password === data.password)) {
-      errors.password = "Incorrect username or password!";
-    }
+    
 
     if (!data.userName.trim()) {
       errors.userName = "Username is reqired";
@@ -43,6 +41,9 @@ const Login = () => {
   function handleSubmit(e) {
     e.preventDefault();
     const errors = validate(formData);
+    if (!users.find((val) => val.userName === formData.userName && val.password === formData.password)) {
+      errors.password = "Incorrect username or password!";
+    }
     if (Object.entries(errors).length > 0) {
       setError(errors);
       return;
@@ -56,10 +57,15 @@ const Login = () => {
   }
 
   function handleForm(e) {
-    setFormData({
+        const data = {
       ...formData,
       [e.target.name]: e.target.value,
-    });
+    };
+
+    setFormData(data);
+
+    const err = validate(data)[e.target.name];
+    setError({...error, [e.target.name] : err,})
   }
   return (
     <div className="h-screen w-full flex justify-center items-center">
