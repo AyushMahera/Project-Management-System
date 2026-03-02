@@ -65,9 +65,9 @@ const Projects = () => {
               <option value="" hidden>
                 Filter Projects
               </option>
-              <option value="active">Status : Active</option>
-              <option value="completed">Status : Completed</option>
-              <option value="onHold">Status : On hold</option>
+              <option value="active">Active Projects</option>
+              <option value="completed">Completed Projects</option>
+              <option value="onHold">On Hold Projects</option>
               <option value="overdue">Overdue Projects</option>
             </select>
             <button
